@@ -1,25 +1,21 @@
 
-operator = input("Enter operator (+, -, *, /): ")
 
+def generate_calculator(operator, num1, num2):
 
-num1 = float(input("Enter first number: "))
-num2 = float(input("Enter second number: "))
+    if operator not in ["+", "-", "*", "/"]:
+        return "Enter a valid operator"
 
-if operator not in ["+", "-", "*", "/"]:
-    print("Enter a valid operator")
+    elif operator == "+":
+        return num1 + num2
 
+    elif operator == "-":
+        return num1 - num2
 
-elif operator == "+":
-    print(num1 + num2)
+    elif operator == "*":
+        return num1 * num2
 
-elif operator == "-":
-    print(num1 - num2)
-
-elif operator == "*":
-    print(num1 * num2)
-
-elif operator == "/":
-    if num2 == 0:
-        print("Cannot divide by zero")
-    else:
-        print(num1 / num2)
+    elif operator == "/":
+        if num2 == 0:
+            return "Cannot divide by zero"
+        else:
+            return num1 / num2
