@@ -14,3 +14,11 @@ class PostListView(APIView):
         serializer = PostSerializer(posts, many=True)
 
         return Response(serializer.data)
+
+
+    def post(self,request):
+        serializer=PostSerializer(data=request.data)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data,status=200)
+        return Response(serializer.errors,status=400)
